@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento</title>
+    <link rel="stylesheet" href="css/pagamento.css">
+    
+</head>
+<body>
+      <header>
+        <h1>Pagamento</h1>
+          <nav class="carousel-nav">
+            <button type="button" class="voltar-cardapio" onclick="location.href='./index.html'"> &lt;&lt;Cardapio</button>
+            
+          </nav>
+          
+    </header>
+    <main>
+        <section id="pagamento" class="conteudo-pagamento">
+            <div id="meu-pedido">
+                <h2>Meu Pedido</h2>
+                
+                <div class="total-pedido">
+                    <strong>Total:</strong> <span id="t-pedido"></span>
+                    <p>(taxa de entrega)<span id="tx-entrega">0,00</span></p>
+                </div>
+
+            </div>
+            <h2>Finalizar Pedido</h2>
+            <span>
+                <button class="retirada" onclick="retiradaEntrega('pg-retirada')">Retirada</button>
+                <button class="entrega" onclick="retiradaEntrega('pg-entrega')">Entrega</button>
+
+            </span>
+            
+            <div id="pg-entrega" >
+                <!--form  entrega-->
+            <form id="form-pagamento" class="conteudo">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="endereco">Endereço de Entrega:</label>
+                <input type="text" id="endereco" name="endereco" required>
+
+                 <label for="bairro">Bairro:</label>
+                <select id="bairro" name="bairro" required>
+                    <option value="">Selecione</option>
+                    <option value="bairro1">bairro1</option>
+                    <option value="bairro2">bairro2</option>
+                    <option value="bairro3">bairro3</option>
+                </select>
+
+                <label for="metodo-pagamento">Método de Pagamento:</label>
+                <select id="metodo-pagamento" name="pagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="cartao">Cartão</option>
+                    <option value="dinheiro">Dinheiro</option>
+                    <option value="pix">PIX</option>
+                </select>
+                <label for="mensagem">Mensagem *(se dinheiro:precisa de troco?)*</label>
+                <input type="text" name="mensagem" id="mensagem" placeholder="alguma alteraçao no itens do pedido?">
+
+            </form>
+             <button class="btn-confirmar"  onclick="confirmarPedido()">Confirmar Pedido</button>
+            </div>
+
+            <!-- form retirada-->
+            <div id="pg-retirada" style="display: none;" class="conteudo">
+
+                 
+            <form id="form-pagamento" >
+                    <label>Nome para Retirada:</label>
+                    <input type="text" placeholder="Seu nome" id="nomeRetirada">
+                    <label for="metodo-pagamento">Método de Pagamento:</label>
+                <select id="metodo-pagamentoRetirada" name="pagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="cartao">Cartão</option>
+                    <option value="dinheiro">Dinheiro</option>
+                    <option value="pix">PIX</option>
+                </select>
+                <label for="mensagemRetirada">Mensagem *(se dinheiro:precisa de troco?)*</label>
+                <input type="text" name="mensagem" id="mensagemRetirada" placeholder="alguma alteraçao no itens do pedido?">
+
+
+            
+            </form>
+             <button class="btn-confirmar"  onclick="confirmarPedidoRetirada()">Confirmar Pedido</button>
+     
+            </div>
+        
+            
+        </section>
+    </main>
+    <script type="module" src="js/script.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

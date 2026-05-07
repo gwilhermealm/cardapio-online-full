@@ -1,0 +1,447 @@
+/* Definição das Variáveis de Cores e Estilo */
+:root {
+    --primary-color: #e63946;    /* Vermelho vibrante para destaque */
+    --secondary-color: #f1faee;  /* Fundo suave */
+    --accent-color: #ffb703;     /* Amarelo para preços/botões */
+    --text-dark: #1d3557;        /* Texto principal */
+    --text-light: #f1faee;       /* Texto em fundos escuros */
+    --bg-card: #ffffff;          /* Fundo dos itens do cardápio */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    
+}
+
+
+header{
+    height: 250px;
+    background-color: var(--primary-color) ;
+   
+}
+/* slider header  */
+.picture{
+  box-shadow:-1px 1px 11px 1px rgba(59, 59, 59, 0.63); 
+}
+.slider {
+  width: 100vw;
+  height: 50vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slider figure {
+  width: 100vw;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+
+  animation: slide 12s infinite;
+  transform: translateX(100%);
+
+}
+.slider figure:nth-child(1){
+  background-image: url("../imagens/imagens-header/header_grande.png");
+  animation-delay: 0s;
+}
+.slider figure:nth-child(2){
+  background-image: url("../imagens/imagens-header/header_grande.png");
+  animation-delay: 4s;
+}
+.slider figure:nth-child(3){
+  background-image: url("../imagens/imagens-header/header_grande.png");
+  animation-delay: 8s;
+}
+@keyframes slide {
+  0% {transform: translateX(100%);}
+  5% {transform: translateX(0%);}
+  33% {transform: translateX(0%);}
+  38% {transform: translateX(-100%);}
+  100% {transform: translateX(-100%);}
+
+}
+.slider::before{
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+}
+
+
+
+/*-------=--- */
+.carousel-nav button{
+    width: auto;
+    flex-shrink: 0;
+    padding: 0 20px;
+}
+.carousel-nav{
+   background-color: var(--accent-color);
+    display: flex;
+    overflow-x: auto;
+    margin-bottom: 0;
+    height: 50px;
+    
+    
+
+    
+    /* Configuração para fixar */
+    position: -webkit-sticky; /* Suporte para Safari */
+    position: sticky;         /* O segredo está aqui */
+    top: 0;                   /* Onde ele vai grudar */
+    z-index: 1001;            /* Maior que o do ícone do carrinho se necessário */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Opcional: destaque ao grudar */
+    
+   
+
+}
+nav > button{
+    cursor: pointer;
+     transition: 0.5s;
+}
+nav > button:hover{
+    border-bottom: solid var(--primary-color) ;
+    
+}
+#lojaON{
+    padding: 20px;
+    text-align: center;
+}
+
+#status{
+    background-color: #2e7d32;
+    color: white;
+    display: inline-block;
+    padding: 10px;
+    border-radius: 20px;
+
+}
+
+button{
+    width: 10rem;
+    margin-left: 2rem;
+    padding: 5px;
+    border: none;
+    background-color: transparent;
+}
+/* Container principal da seção */
+.conteudo {
+  max-width: 1000px;
+  margin:  auto;
+  padding: 40px 20px;
+  gap: 20px;
+  font-family: sans-serif;
+}
+
+.conteudo h2 {
+  text-align: center;
+  text-transform: uppercase;
+  color: #333;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #ffca28; /* Um detalhe amarelo cor de hambúrguer */
+  display: inline-block;
+}
+
+/* O card do hambúrguer */
+ article {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  gap: 15px; /* Espaço entre um prato e outro */
+  background-color: transparent; /* Fundo transparente para o container pai */
+  box-shadow: none;
+}
+
+/* Ajuste na largura da imagem para ocupar 100% do card */
+
+div{
+    margin-top: 0;
+}
+
+
+/* Efeito ao passar o mouse */
+ article:hover {
+  transform: translateY(-5px);
+}
+
+/* Área da imagem */
+ 
+article > div {
+  display: flex; /* Alinha imagem e texto lado a lado */
+  flex-direction: row; 
+  align-items: center;
+  width: 100%;
+  max-width: 600px; /* Largura máxima do card */
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding: 15px; /* Espaço interno */
+  gap: 15px; /* Espaço entre a imagem e o texto */
+  text-align: left; /* Alinha o texto à esquerda */
+}
+.img-container, article > div > div:first-child {
+  flex: 0 0 100px; /* Largura fixa para a imagem */
+  height: 100px;
+  width: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 !important ;
+}
+article > div > div:last-child,
+.info-container {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinha textos à esquerda */
+}
+
+article img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+                     /* Faz a imagem preencher o espaço sem distorcer */
+}
+
+/* Área do texto */
+ 
+article h3 {
+  margin: 0 0 5px 0;
+  color: #d32f2f; /* Vermelho fome */
+  text-transform: capitalize;
+}
+
+article p {
+  margin: 2px 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Destaque para o preço */
+article p:last-child {
+  font-weight: bold;
+  color: #2e7d32; /* Verde para o preço */
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 768px) {
+ article > div {
+        flex-direction: column; /* Empilha imagem e texto no celular */
+        text-align: center;
+        padding: 10px;
+    }
+
+    .img-container, 
+    article > div > div:first-child {
+        width: 100% !important; /* Imagem ocupa a largura total no mobile */
+        height: 180px; /* Altura fixa para não ficar gigante */
+        flex: 0 0 auto;
+    }
+
+    article > div > div:last-child {
+        align-items: center; /* Centraliza textos e botão no mobile */
+        width: 100%;
+    }
+
+    article h3 {
+        margin-top: 10px;
+    }
+    .slider figure:nth-child(1){
+  background-image: url("../imagens/imagens-header/header-P.png");
+  animation-delay: 0s;
+}
+.slider figure:nth-child(2){
+  background-image: url("../imagens/imagens-header/header-P.png");
+  animation-delay: 4s;
+}
+.slider figure:nth-child(3){
+  background-image: url("../imagens/imagens-header/header-P.png");
+  animation-delay: 8s;
+}
+
+
+  
+}
+
+/*
+/* Botão Adicionar dentro do card */
+.btn-add {
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+    font-weight: bold;
+    border-radius: 8px;
+    width: auto; /* Sobrescreve os 10rem globais */
+    padding: 8px 15px;
+    margin-left: 0;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background-color: #e6a700;
+}
+
+/* Ícone Flutuante */
+#cart-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+
+#cart-count {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 7px;
+    border-radius: 50%;
+}
+
+/* Painel Lateral do Carrinho */
+#carrinho-lateral {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100%;
+    background-color: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease-in-out;
+}
+
+.cart-close {
+    transform: translateX(100%);
+}
+
+.cart-open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    padding: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header button {
+    width: auto;
+    color: white;
+    font-size: 20px;
+    margin: 0;
+}
+
+#carrinho-itens {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btn-finalizar {
+    width: 100%;
+    background-color: #2e7d32;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-left: 0;
+}
+
+.voltar-cardapio{
+    margin-left: 0;
+    padding-left: 0;
+}
+img{
+    border-radius: 5px;
+}
+
+
+
+
+/*  footer */
+footer {
+    background-color: var(--text-dark); /* Azul escuro que você já usa */
+    color: var(--text-light);
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-links a {
+    color: var(--accent-color); /* Amarelo para destaque */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary-color); /* Vermelho ao passar o mouse */
+}
+
+.copyright {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 10px;
+}
